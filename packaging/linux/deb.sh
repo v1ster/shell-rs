@@ -25,7 +25,7 @@ if [ ! -f "$icon" ]; then
 fi
 
 work=$(mktemp -d)
-trap rm -rf  EXIT
+trap 'rm -rf "$work"' EXIT
 
 pkgdir="$work/shellrs_${version}_${arch}"
 mkdir -p \
